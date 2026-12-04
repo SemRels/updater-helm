@@ -69,11 +69,11 @@ func updateContent(content, version, appVersion string, appVersionOnly, updateAp
 		trimmed := strings.TrimSpace(line)
 		indent := line[:len(line)-len(strings.TrimLeft(line, " \t"))]
 
-		if strings.HasPrefix(trimmed, "version:") && !appVersionOnly {
+		if indent == "" && strings.HasPrefix(trimmed, "version:") && !appVersionOnly {
 			line = indent + "version: " + version
 			versionUpdated = true
 		}
-		if strings.HasPrefix(trimmed, "appVersion:") {
+		if indent == "" && strings.HasPrefix(trimmed, "appVersion:") {
 			if shouldUpdateAppVersion {
 				line = indent + "appVersion: " + appVersion
 			}
@@ -91,5 +91,9 @@ func updateContent(content, version, appVersion string, appVersionOnly, updateAp
 	if shouldUpdateAppVersion && !appUpdated {
 		lines = append(lines, "appVersion: "+appVersion)
 	}
-	return strings.Join(lines, "\n"), nil
+	result := strings.Join(lines, "\n")
+	if strings.HasSuffix(content, "\n") {
+		result += "\n"
+	}
+	return result, nil
 }
