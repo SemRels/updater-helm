@@ -122,3 +122,15 @@ func TestUpdaterMissingVersion(t *testing.T) {
 		t.Fatalf("expected version error, got %v", err)
 	}
 }
+
+func TestUpdateLeavesDependencyVersions(t *testing.T) {
+	input := "version: 1.0.0\nappVersion: 1.0.0\ndependencies:\n  - name: database\n    version: 3.2.1\n"
+	got, err := updateContent(input, "2.0.0", "2.0.0", false, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "version: 2.0.0\nappVersion: 2.0.0\ndependencies:\n  - name: database\n    version: 3.2.1\n"
+	if got != want {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}
