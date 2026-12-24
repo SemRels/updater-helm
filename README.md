@@ -151,7 +151,7 @@ Drop `--dry-run` to write the file, or add `--json` to print the full response.
 The plugin speaks only the semrel gRPC plugin protocol ([ADR-001]). It serves
 `FilesUpdaterPlugin.UpdateFiles` (the changed file in `updated_files`, the
 human-readable result in `report.output`) and `MetadataPlugin.GetInfo`, and
-requires a semrel core with gRPC plugin support ([SemRels/semrel#432]). The
+requires semrel 0.33.0 or later. The
 legacy environment-variable/stdout/exit-code protocol is no longer supported:
 run directly, the binary only answers `--version` and `--info`, and otherwise
 prints a hint and exits with code 2.
@@ -162,4 +162,3 @@ Apache-2.0
 
 [plugin documentation]: https://www.semrel.io/plugins/updaters/updater-helm/
 [ADR-001]: https://github.com/SemRels/semrel/blob/main/docs/adr/ADR-001-grpc-plugin-transport.md
-[SemRels/semrel#432]: https://github.com/SemRels/semrel/pull/432
